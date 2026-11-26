@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Kaviya — A Quiet Sky for Your Birthday</title>
+
+  <!-- Google Fonts: Cormorant Garamond (poetic serif), Plus Jakarta Sans (clean UI), Caveat (handwritten) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
+          },
+          colors: {
+            obsidian: {
+              950: '#05060b',
+              900: '#090b13',
+              800: '#0c0d16',
+            },
+            champagne: '#ffd699',
+            amberwarm: '#f4a261',
+            bronze: '#d98a4e',
+            taupe: '#c8b5a6',
+            dust: '#e6d5c3',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       CINEMATIC MILKY WAY & WARM AMBER HORIZON DESIGN SYSTEM
+       ========================================================================== */
+    :root {
+      --obsidian-top: #05060b;
+      --obsidian-mid: #0c0d16;
+      --amber-glow: #ffd699;
+      --amber-warm: #f4a261;
+      --amber-deep: #b5653d;
+      --glass-bg: rgba(12, 13, 20, 0.62);
+      --glass-border: rgba(244, 198, 138, 0.2);
+      --glass-border-hover: rgba(255, 214, 153, 0.48);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #05060b;
+      color: #f3ece4;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(180deg, #05060b 0%, #090b14 58%, #151115 86%, #1f1414 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+
+    /* Full-screen Fixed Starfield + Milky Way Canvas */
+    #sky-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Foreground Celebration & Starlight Particle Canvas */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 65;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       FIXED CINEMATIC HORIZON LAYER (AMBER GLOW, CLOUDS, MOUNTAINS, FOLIAGE)
+       ========================================================================== */
+    .horizon-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .horizon-amber-glow {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 34vh;
+      background: radial-gradient(
+        ellipse 90% 65% at 50% 100%,
+        rgba(181, 101, 61, 0.42) 0%,
+        rgba(142, 74, 46, 0.22) 38%,
+        rgba(27, 20, 22, 0.08) 72%,
+        transparent 100%
+      );
+    }
+
+    @keyframes cloudDriftSlow {
+      0% { transform: translateX(-6%); }
+      50% { transform: translateX(6%); }
+      100% { transform: translateX(-6%); }
+    }
+
+    @keyframes cloudDriftReverse {
+      0% { transform: translateX(5%); }
+      50% { transform: translateX(-5%); }
+      100% { transform: translateX(5%); }
+    }
+
+    .cloud-band-1 {
+      position: absolute;
+      bottom: 9vh;
+      left: -12%;
+      width: 124%;
+      height: 18vh;
+      background:
+        radial-gradient(ellipse 26% 36% at 22% 60%, rgba(196, 126, 86, 0.16) 0%, transparent 72%),
+        radial-gradient(ellipse 30% 42% at 54% 48%, rgba(176, 114, 82, 0.13) 0%, transparent 74%),
+        radial-gradient(ellipse 24% 34% at 82% 65%, rgba(181, 101, 61, 0.14) 0%, transparent 70%);
+      filter: blur(18px);
+      animation: cloudDriftSlow 46s ease-in-out infinite;
+    }
+
+    .cloud-band-2 {
+      position: absolute;
+      bottom: 4vh;
+      left: -10%;
+      width: 120%;
+      height: 14vh;
+      background:
+        radial-gradient(ellipse 28% 35% at 32% 55%, rgba(217, 138, 78, 0.14) 0%, transparent 70%),
+        radial-gradient(ellipse 34% 38% at 70% 58%, rgba(181, 101, 61, 0.15) 0%, transparent 72%);
+      filter: blur(14px);
+      animation: cloudDriftReverse 38s ease-in-out infinite;
+    }
+
+    @keyframes townTwinkle {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 0.95; }
+    }
+
+    .town-light {
+      animation: townTwinkle var(--tw-dur, 3.6s) ease-in-out infinite;
+      animation-delay: var(--tw-delay, 0s);
+    }
+
+    /* ==========================================================================
+       SMOKED-GLASS SURFACES & TASTEFUL GUIDING HINTS
+       ========================================================================== */
+    .smoked-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 18px 45px rgba(2, 3, 8, 0.65), inset 0 1px 0 rgba(255, 228, 196, 0.06);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+    }
+
+    .smoked-glass-interactive:hover {
+      border-color: var(--glass-border-hover);
+      box-shadow: 0 20px 50px rgba(2, 3, 8, 0.72), 0 0 28px rgba(244, 162, 97, 0.13);
+    }
+
+    .hint-pill {
+      background: rgba(12, 13, 20, 0.68);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 214, 153, 0.24);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    @keyframes softAmberPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 162, 97, 0.2); }
+      50% { box-shadow: 0 0 20px 2px rgba(244, 162, 97, 0.18); }
+    }
+
+    .hint-pulse {
+      animation: softAmberPulse 3.6s ease-in-out infinite;
+    }
+
+    /* ==========================================================================
+       HERO INTERACTIVE CONSTELLATION STARS
+       ========================================================================== */
+    @keyframes starBreathe {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        filter: drop-shadow(0 0 6px rgba(255, 214, 153, 0.78)) drop-shadow(0 0 16px rgba(244, 162, 97, 0.36));
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.14);
+        filter: drop-shadow(0 0 12px rgba(255, 224, 178, 1)) drop-shadow(0 0 26px rgba(244, 162, 97, 0.65));
+      }
+    }
+
+    .constellation-star {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 52px;
+      height: 52px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 15;
+      animation: starBreathe var(--dur, 3.8s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .constellation-star::after {
+      content: '';
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 214, 153, 0.22);
+      opacity: 0;
+      transform: scale(0.75);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .constellation-star:hover::after,
+    .constellation-star:focus-visible::after {
+      opacity: 1;
+      transform: scale(1.15);
+    }
+
+    .constellation-star.is-lit::before {
+      content: '';
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 214, 153, 0.26) 0%, rgba(244, 162, 97, 0.06) 65%, transparent 100%);
+      border: 1px solid rgba(255, 214, 153, 0.55);
+      pointer-events: none;
+    }
+
+    .constellation-star svg {
+      width: 24px;
+      height: 24px;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .constellation-star:hover svg {
+      transform: scale(1.28) rotate(14deg);
+    }
+
+    @keyframes drawConstellationLine {
+      from { stroke-dashoffset: 160; opacity: 0; }
+      to { stroke-dashoffset: 0; opacity: 0.55; }
+    }
+
+    .constellation-path {
+      stroke: #ffd699;
+      stroke-width: 1.1;
+      stroke-dasharray: 160;
+      stroke-dashoffset: 0;
+      opacity: 0.55;
+      filter: drop-shadow(0 0 4px rgba(255, 214, 153, 0.55));
+      animation: drawConstellationLine 1s ease-out forwards;
+    }
+
+    /* ==========================================================================
+       WAX-SEALED DARK-PARCHMENT ENVELOPE & LETTER
+       ========================================================================== */
+    .envelope-container {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      height: 245px;
+      margin: 0 auto;
+      perspective: 1100px;
+      cursor: pointer;
+    }
+
+    .envelope-base {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      background: linear-gradient(155deg, #1b171b 0%, #100e14 60%, #161114 100%);
+      border: 1px solid rgba(244, 198, 138, 0.28);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.72), 0 0 36px rgba(181, 101, 61, 0.14);
+      overflow: hidden;
+    }
+
+    .envelope-fold-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 214, 153, 0.05) 0%, transparent 50%);
+      clip-path: polygon(0 0, 50% 56%, 0 100%);
+      pointer-events: none;
+    }
+
+    .envelope-fold-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, rgba(255, 214, 153, 0.045) 0%, transparent 50%);
+      clip-path: polygon(100% 0, 50% 56%, 100% 100%);
+      pointer-events: none;
+    }
+
+    .envelope-fold-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(10, 9, 14, 0.92) 0%, rgba(28, 22, 24, 0.6) 100%);
+      clip-path: polygon(0 100%, 50% 47%, 100% 100%);
+      pointer-events: none;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(180deg, #251d20 0%, #171318 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+    }
+
+    .envelope-container.is-opened .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .wax-seal-btn {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 64px;
+      height: 64px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 28%, #ffe7c2 0%, #e69f5c 45%, #9c5227 88%, #6e3517 100%);
+      box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.6),
+        0 0 22px rgba(244, 162, 97, 0.45),
+        inset 0 2px 4px rgba(255, 244, 224, 0.5),
+        inset 0 -3px 6px rgba(66, 28, 10, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 6;
+      transition: transform 0.45s ease, opacity 0.45s ease;
+    }
+
+    .envelope-container:hover .wax-seal-btn {
+      transform: translate(-50%, -50%) scale(1.07);
+    }
+
+    .envelope-container.is-opened .wax-seal-btn {
+      transform: translate(-50%, -50%) scale(0.35) rotate(-18deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .letter-parchment {
+      background: linear-gradient(180deg, rgba(24, 20, 24, 0.92) 0%, rgba(15, 13, 19, 0.95) 100%);
+      border: 1px solid rgba(255, 214, 153, 0.26);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 224, 180, 0.08);
+    }
+
+    @keyframes unfoldLetter {
+      0% { opacity: 0; transform: translateY(24px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .letter-unfold {
+      animation: unfoldLetter 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* ==========================================================================
+       3D-FLIP MOODY FILM POLAROIDS
+       ========================================================================== */
+    .polaroid-wrap {
+      perspective: 1100px;
+      cursor: pointer;
+    }
+
+    .polaroid-inner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.34, 1.35, 0.64, 1);
+    }
+
+    .polaroid-wrap.is-flipped .polaroid-inner {
+      transform: rotateY(180deg);
+    }
+
+    .polaroid-side {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 12px;
+    }
+
+    .polaroid-front {
+      background: linear-gradient(175deg, #efe7dc 0%, #dfd3c3 100%);
+      padding: 11px 11px 46px 11px;
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.62);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .polaroid-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(160deg, rgba(22, 19, 25, 0.96) 0%, rgba(11, 12, 19, 0.98) 100%);
+      border: 1px solid rgba(255, 214, 153, 0.32);
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.68);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       MINIMALIST DARK-AND-GOLD CAKE & FLICKERING AMBER FLAME
+       ========================================================================== */
+    @keyframes amberFlicker {
+      0%, 100% { transform: translateX(-50%) scale(1, 1) rotate(-1.5deg); opacity: 0.96; }
+      28% { transform: translateX(-50%) scale(1.06, 0.95) rotate(2deg); opacity: 1; }
+      56% { transform: translateX(-50%) scale(0.95, 1.07) rotate(-1deg); opacity: 0.92; }
+      80% { transform: translateX(-50%) scale(1.04, 0.98) rotate(1.5deg); opacity: 1; }
+    }
+
+    .single-flame {
+      position: absolute;
+      top: -32px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 32px;
+      border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%;
+      background: radial-gradient(ellipse at 50% 76%, #fffdf7 0%, #ffe6b3 34%, #f4a261 74%, rgba(181, 101, 61, 0.15) 100%);
+      box-shadow: 0 0 18px rgba(255, 214, 153, 0.95), 0 0 38px rgba(244, 162, 97, 0.65);
+      transform-origin: bottom center;
+      animation: amberFlicker 1.05s ease-in-out infinite;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .candle-trigger.is-out .single-flame {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.12);
+      animation: none;
+    }
+
+    @keyframes wispSmoke {
+      0% { opacity: 0.7; transform: translate(-50%, 0) scale(0.5); }
+      100% { opacity: 0; transform: translate(-30%, -48px) scale(2.3); }
+    }
+
+    .smoke-wisp {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      background: rgba(230, 213, 195, 0.45);
+      filter: blur(4px);
+      pointer-events: none;
+      animation: wispSmoke 1.6s ease-out forwards;
+    }
+
+    /* ==========================================================================
+       FLOATING WARM AMBER SKY LANTERN
+       ========================================================================== */
+    @keyframes lanternAscend {
+      0% {
+        transform: translate(-50%, 0) scale(0.85) rotate(-2deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      55% {
+        transform: translate(-45%, -48vh) scale(0.95) rotate(2.5deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-53%, -108vh) scale(0.45) rotate(-2deg);
+        opacity: 0;
+      }
+    }
+
+    .sky-lantern {
+      position: fixed;
+      bottom: 7vh;
+      left: 50%;
+      z-index: 70;
+      pointer-events: none;
+      animation: lanternAscend 9s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+
+    /* ==========================================================================
+       MODAL & FLOATING COMFORT TOAST TRANSITIONS
+       ========================================================================== */
+    .modal-overlay {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-overlay.is-open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .comfort-toast {
+      opacity: 0;
+      transform: translateY(10px) scale(0.97);
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .comfort-toast.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-amberwarm/30 selection:text-champagne">
+
+  <!-- Full-Screen Milky Way & Shooting Stars Canvas -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <!-- Fixed Cinematic Horizon Layer (Warm Amber Glow, Drifting Clouds, Mountains, Tree Silhouette) -->
+  <div class="horizon-layer" aria-hidden="true">
+    <div class="horizon-amber-glow"></div>
+    <div class="cloud-band-1"></div>
+    <div class="cloud-band-2"></div>
+
+    <!-- Layered Dark Mountain Range Silhouette with Tiny Twinkling Town Lights -->
+    <svg
+      class="absolute bottom-0 left-0 w-full h-[15vh] sm:h-[18vh] min-h-[95px]"
+      viewBox="0 0 1440 220"
+      preserveAspectRatio="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <!-- Far Mountain Ridge -->
+      <path
+        d="M0,165 L120,140 L250,155 L410,122 L560,148 L720,118 L890,145 L1060,115 L1220,142 L1350,124 L1440,140 L1440,220 L0,220 Z"
+        fill="#130f12"
+        opacity="0.82"
+      />
+      <!-- Mid Mountain Ridge -->
+      <path
+        d="M0,180 L180,156 L340,172 L510,148 L670,176 L840,146 L1010,170 L1180,144 L1320,166 L1440,152 L1440,220 L0,220 Z"
+        fill="#0b090c"
+        opacity="0.92"
+      />
+      <!-- Foreground Dark Silhouette -->
+      <path
+        d="M0,196 L240,180 L480,194 L760,178 L1040,195 L1280,182 L1440,192 L1440,220 L0,220 Z"
+        fill="#050508"
+      />
+      <!-- Tiny Distant Twinkling Amber Valley Lights -->
+      <g fill="#ffd699">
+        <circle class="town-light" style="--tw-dur:3.2s;--tw-delay:0.2s" cx="318" cy="192" r="1.4" />
+        <circle class="town-light" style="--tw-dur:4.1s;--tw-delay:1.1s" cx="329" cy="194" r="1.1" />
+        <circle class="town-light" style="--tw-dur:2.9s;--tw-delay:0.5s" cx="342" cy="191" r="1.2" />
+        <circle class="town-light" style="--tw-dur:3.8s;--tw-delay:1.7s" cx="562" cy="196" r="1.3" />
+        <circle class="town-light" style="--tw-dur:4.4s;--tw-delay:0.8s" cx="574" cy="198" r="1.0" />
+        <circle class="town-light" style="--tw-dur:3.4s;--tw-delay:2.0s" cx="585" cy="195" r="1.4" />
+        <circle class="town-light" style="--tw-dur:3.9s;--tw-delay:0.4s" cx="732" cy="187" r="1.2" />
+        <circle class="town-light" style="--tw-dur:2.8s;--tw-delay:1.3s" cx="746" cy="189" r="1.5" />
+        <circle class="town-light" style="--tw-dur:4.2s;--tw-delay:0.9s" cx="758" cy="188" r="1.1" />
+        <circle class="town-light" style="--tw-dur:3.5s;--tw-delay:1.9s" cx="982" cy="198" r="1.3" />
+        <circle class="town-light" style="--tw-dur:4.0s;--tw-delay:0.3s" cx="998" cy="196" r="1.1" />
+        <circle class="town-light" style="--tw-dur:3.1s;--tw-delay:1.5s" cx="1148" cy="192" r="1.4" />
+        <circle class="town-light" style="--tw-dur:4.5s;--tw-delay:0.6s" cx="1162" cy="194" r="1.0" />
+      </g>
+    </svg>
+
+    <!-- Subtle Dark Tree Foliage Silhouette Framing Bottom-Left Corner -->
+    <svg
+      class="absolute bottom-0 left-0 w-44 sm:w-64 md:w-72 h-auto opacity-95"
+      viewBox="0 0 280 260"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M-8 262 C 12 220, 26 184, 52 152 C 74 126, 108 110, 146 96 C 110 118, 82 142, 64 172 C 92 160, 124 152, 166 150 C 122 164, 88 180, 62 206 C 96 202, 134 204, 178 214 C 124 218, 84 232, 54 262 Z"
+        fill="#040407"
+      />
+      <g fill="#040407">
+        <ellipse cx="42" cy="148" rx="18" ry="8" transform="rotate(-32 42 148)" />
+        <ellipse cx="70" cy="126" rx="20" ry="9" transform="rotate(-24 70 126)" />
+        <ellipse cx="102" cy="108" rx="17" ry="7" transform="rotate(-18 102 108)" />
+        <ellipse cx="132" cy="96" rx="14" ry="6" transform="rotate(-12 132 96)" />
+        <ellipse cx="32" cy="182" rx="22" ry="9" transform="rotate(-18 32 182)" />
+        <ellipse cx="94" cy="158" rx="19" ry="8" transform="rotate(-10 94 158)" />
+        <ellipse cx="134" cy="150" rx="16" ry="7" transform="rotate(-4 134 150)" />
+        <ellipse cx="114" cy="198" rx="21" ry="8" transform="rotate(6 114 198)" />
+        <ellipse cx="152" cy="208" rx="17" ry="7" transform="rotate(10 152 208)" />
+        <ellipse cx="22" cy="116" rx="16" ry="7" transform="rotate(-44 22 116)" />
+        <ellipse cx="52" cy="98" rx="14" ry="6" transform="rotate(-36 52 98)" />
+        <ellipse cx="16" cy="222" rx="28" ry="14" transform="rotate(-14 16 222)" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Foreground Celebration & Starlight Particle Canvas -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Sound Toggle (Top-Right, Optional Soft Music-Box Chimes) -->
+  <div class="fixed top-4 right-4 z-50">
+    <button
+      id="sound-toggle"
+      type="button"
+      aria-pressed="false"
+      class="hint-pill rounded-full px-3.5 py-2 text-xs font-medium text-dust/90 hover:text-champagne hover:border-champagne/40 flex items-center gap-2 transition active:scale-95"
+    >
+      <span id="sound-icon" aria-hidden="true">🔇</span>
+      <span id="sound-text">Chimes: Off</span>
+    </button>
+  </div>
+
+  <!-- ========================================================================
+       MAIN CONTENT FLOW
+       ======================================================================== -->
+  <main class="relative z-10 w-full">
+
+    <!-- ======================================================================
+         SECTION 1: HERO & INTERACTIVE CONSTELLATION SKY
+         ====================================================================== -->
+    <section id="hero-sky" class="min-h-[100svh] flex flex-col items-center justify-between pt-16 sm:pt-20 pb-8 px-4 sm:px-6">
+      <!-- Poetic Header -->
+      <header class="text-center max-w-2xl mx-auto">
+        <p class="uppercase tracking-[0.32em] text-[11px] sm:text-xs text-champagne/80 font-medium mb-3">
+          For Kaviya
+        </p>
+        <h1 class="font-serif text-4xl sm:text-6xl md:text-[4.25rem] font-medium tracking-tight leading-[1.08] text-transparent bg-clip-text bg-gradient-to-b from-[#fff7eb] via-[#f4d7b2] to-[#d99b66] drop-shadow-[0_4px_28px_rgba(244,162,97,0.22)]">
+          A Quiet Sky for Your Birthday
+        </h1>
+        <p class="mt-4 text-sm sm:text-base text-taupe/95 font-light max-w-lg mx-auto leading-relaxed">
+          Even when we don't talk much, you still deserve a sky full of light.
+        </p>
+
+        <!-- Guiding Hint Pill -->
+        <div class="mt-5 inline-flex items-center gap-2 hint-pill hint-pulse rounded-full px-4 py-2 text-xs sm:text-sm text-champagne/95 font-normal">
+          <span>✦ Tap the 10 glowing stars below — or tap anywhere in the sky for a shooting star</span>
+        </div>
+
+        <!-- Progress Counter -->
+        <div class="mt-4 flex items-center justify-center gap-3">
+          <div class="smoked-glass rounded-full px-4 py-1.5 text-xs sm:text-sm text-dust/90 flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-champagne shadow-[0_0_8px_#ffd699]"></span>
+            <span><strong id="stars-lit-count" class="text-champagne font-semibold">0</strong> / 10 Stars Lit</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Interactive Constellation Arena (10 Organically Placed Amber/Gold Stars) -->
+      <div
+        id="constellation-arena"
+        class="relative w-full max-w-4xl mx-auto my-5 h-[48vh] min-h-[340px] max-h-[500px] rounded-3xl border border-champagne/10 bg-[#07080f]/20 backdrop-blur-[1px] overflow-hidden"
+        aria-label="Interactive constellation sky with 10 glowing stars"
+      >
+        <!-- Dynamic Golden Constellation Lines Connecting Lit Stars -->
+        <svg id="constellation-svg" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+        <!-- 10 Star Buttons Rendered via JS -->
+      </div>
+
+      <!-- Unlocked All-10-Stars Message -->
+      <div id="constellation-complete" class="hidden w-full max-w-xl mx-auto mb-3">
+        <div class="smoked-glass rounded-2xl px-5 py-3.5 text-center border-champagne/45 shadow-[0_0_30px_rgba(244,162,97,0.2)]">
+          <p class="font-serif italic text-lg sm:text-xl text-champagne">
+            Every star is lit — the whole sky is yours tonight, Kaviya. Scroll down for more. ✦
+          </p>
+        </div>
+      </div>
+
+      <!-- Gentle Scroll Cue -->
+      <a href="#open-when" class="text-xs text-taupe/75 hover:text-champagne transition flex flex-col items-center gap-1 py-1">
+        <span>Scroll into the night</span>
+        <span class="animate-bounce text-champagne/80">↓</span>
+      </a>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: "OPEN WHEN..." INTERACTIVE CARDS (6 SMOKED-GLASS CARDS)
+         ====================================================================== -->
+    <section id="open-when" class="py-16 sm:py-24 px-4 sm:px-6 max-w-5xl mx-auto">
+      <div class="text-center mb-10 sm:mb-12">
+        <p class="uppercase tracking-[0.28em] text-[11px] text-champagne/75 font-medium mb-2">
+          Keep These For Later
+        </p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-medium text-[#fdf3e7]">
+          Open When...
+        </h2>
+        <div class="mt-4 inline-flex items-center gap-2 hint-pill hint-pulse rounded-full px-4 py-1.5 text-xs sm:text-sm text-champagne/90">
+          <span>✦ Tap a card to open</span>
+        </div>
+      </div>
+
+      <!-- 6 Responsive Smoked-Glass Cards -->
+      <div id="open-when-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: WAX-SEALED BIRTHDAY LETTER (FROM NIRANJAN)
+         ====================================================================== -->
+    <section id="birthday-letter" class="py-16 sm:py-24 px-4 sm:px-6 max-w-3xl mx-auto">
+      <div class="text-center mb-10">
+        <p class="uppercase tracking-[0.28em] text-[11px] text-champagne/75 font-medium mb-2">
+          No Pressure, Just Honesty
+        </p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-medium text-[#fdf3e7]">
+          A Letter From Niranjan
+        </h2>
+        <div id="envelope-hint" class="mt-4 inline-flex items-center gap-2 hint-pill hint-pulse rounded-full px-4 py-1.5 text-xs sm:text-sm text-champagne/90">
+          <span>✦ Tap the wax seal to open your letter</span>
+        </div>
+      </div>
+
+      <!-- Smoked-Glass / Dark-Parchment Sealed Envelope -->
+      <div
+        id="envelope-trigger"
+        class="envelope-container"
+        role="button"
+        tabindex="0"
+        aria-expanded="false"
+        aria-label="Tap the wax seal to open your birthday letter"
+      >
+        <div class="envelope-base">
+          <div class="envelope-fold-left"></div>
+          <div class="envelope-fold-right"></div>
+          <div class="envelope-fold-bottom"></div>
+          <div class="envelope-flap"></div>
+
+          <!-- Glowing Metallic-Amber Wax Seal Stamped "K" -->
+          <div class="wax-seal-btn">
+            <span class="font-serif text-2xl font-bold text-[#3b1c0c] drop-shadow-[0_1px_1px_rgba(255,235,205,0.45)]">K</span>
+          </div>
+
+          <div class="absolute bottom-4 inset-x-0 text-center pointer-events-none">
+            <span class="font-hand text-xl text-champagne/85 tracking-wide">For Kaviya</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unfolded Heartfelt Birthday Letter -->
+      <div id="letter-panel" class="hidden mt-8">
+        <article class="letter-parchment letter-unfold rounded-2xl p-6 sm:p-10 md:p-12 relative overflow-hidden">
+          <div class="absolute top-6 right-7 text-champagne/20 text-2xl select-none" aria-hidden="true">✦</div>
+
+          <p class="font-hand text-3xl sm:text-4xl text-champagne mb-6">
+            Dear Kaviya,
+          </p>
+
+          <div class="space-y-4 text-sm sm:text-[15.5px] leading-[1.85] text-dust/90 font-light">
+            <p class="text-[#fff6eb] font-normal">
+              Happy Birthday.
+            </p>
+
+            <p>
+              I know we’ve been fighting for a long time and we barely talk anymore. I didn’t build this to pressure you into anything or ask for a reply—I just know you haven’t been okay lately, and I wanted to leave a quiet little corner of light for you today, hoping it makes things feel even slightly better.
+            </p>
+
+            <p>
+              No matter how messy things got between us, you are still one of the very first friends I made in college—the first girl I actually wanted to be friends with. Whenever I think about those days, it’s always the stupid, unforgettable moments that come back first: holding your melting ice cream because you’re genuinely the worst ice cream eater alive, fighting with you over the smallest things, calling you Kaviya the Nun, and watching a vlogger with 0 viewers still act like she’s shooting a documentary.
+            </p>
+
+            <p>
+              And beyond all the jokes, I’ll never forget how you took care of me like my own mother did. You have this habit of thinking that sacrificing your own happiness is what friendship is supposed to look like—and I really hope this year is the year you stop doing that. You deserve to be happy too, not just the one holding everyone else together.
+            </p>
+
+            <p>
+              You are the strongest woman I have ever seen. I know you’ve lost your way a little right now, and it’s completely okay to feel tired. Just don’t forget the unstoppable badass you were—she’s still in there, and I know you’re going to find your way back to her.
+            </p>
+
+            <p>
+              More than anything, Kaviya, I just hope this new year brings your real smile back and gives you peace. Take care of yourself.
+            </p>
+          </div>
+
+          <!-- Handwritten Signature -->
+          <div class="mt-8 pt-4 border-t border-champagne/15 text-right">
+            <p class="font-hand text-3xl sm:text-4xl text-champagne">
+              Always rooting for you, Niranjan
+            </p>
+          </div>
+
+          <div class="mt-6 text-center">
+            <button
+              id="fold-letter-btn"
+              type="button"
+              class="text-xs text-taupe/70 hover:text-champagne underline underline-offset-4 transition"
+            >
+              Fold letter back into envelope
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: MEMORIES GALLERY (PHOTOS & VIDEOS — GITHUB PAGES READY)
+         ======================================================================
+         HOW TO ADD YOUR PHOTOS & VIDEOS ON GITHUB:
+         1. Create a folder named "media" next to index.html.
+         2. Upload your photos as: photo1.jpg, photo2.jpg, photo3.jpg, photo4.jpg
+         3. Upload your videos as: video1.mp4, video2.mp4
+         ====================================================================== -->
+    <section id="memories-gallery" class="py-16 sm:py-24 px-4 sm:px-6 max-w-5xl mx-auto">
+      <div class="text-center mb-10 sm:mb-12">
+        <p class="uppercase tracking-[0.28em] text-[11px] text-champagne/75 font-medium mb-2">
+          Frames Worth Keeping
+        </p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-medium text-[#fdf3e7]">
+          Little Moments
+        </h2>
+        <div class="mt-4 inline-flex items-center gap-2 hint-pill hint-pulse rounded-full px-4 py-1.5 text-xs sm:text-sm text-champagne/90">
+          <span>✦ Tap any Polaroid to flip it</span>
+        </div>
+      </div>
+
+      <!-- 4 Interactive 3D-Flip Moody Film Polaroids -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-5">
+
+        <!-- Polaroid 1 -->
+        <div class="polaroid-wrap" role="button" tabindex="0" aria-label="Flip Polaroid: Holding your ice cream (again)">
+          <div class="polaroid-inner">
+            <div class="polaroid-side polaroid-front">
+              <div class="relative w-full flex-1 rounded-md overflow-hidden bg-obsidian-950">
+                <img
+                  src="media/photo1.jpg"
+                  alt="Holding your ice cream (again)"
+                  class="w-full h-full object-cover"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"
+                />
+                <!-- Aesthetic Dark Starry Film Frame Fallback -->
+                <div class="hidden w-full h-full flex-col items-center justify-center p-4 text-center bg-gradient-to-b from-[#0b0d17] via-[#131119] to-[#1e1413] border border-champagne/15">
+                  <span class="text-champagne/80 text-2xl mb-2">✦</span>
+                  <span class="font-serif italic text-sm text-dust/90">Film Frame 01</span>
+                  <span class="text-[11px] text-taupe/70 mt-1.5">Add media/photo1.jpg in GitHub</span>
+                </div>
+              </div>
+              <p class="font-hand text-xl text-[#261f1c] text-center mt-2.5 leading-none">
+                Holding your ice cream (again)
+              </p>
+              <span class="text-[10px] text-[#6b5d54] text-center mt-1">Tap to flip ↻</span>
+            </div>
+            <div class="polaroid-side polaroid-back">
+              <span class="text-champagne/80 text-lg mb-3">✦</span>
+              <p class="font-hand text-2xl text-champagne leading-snug">
+                "Still don't know how I became the official ice cream holder, but I'd do it again."
+              </p>
+              <span class="mt-4 text-[11px] text-taupe/70">Tap to flip back ↺</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Polaroid 2 -->
+        <div class="polaroid-wrap" role="button" tabindex="0" aria-label="Flip Polaroid: Kaviya the Nun">
+          <div class="polaroid-inner">
+            <div class="polaroid-side polaroid-front">
+              <div class="relative w-full flex-1 rounded-md overflow-hidden bg-obsidian-950">
+                <img
+                  src="media/photo2.jpg"
+                  alt="Kaviya the Nun"
+                  class="w-full h-full object-cover"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"
+                />
+                <div class="hidden w-full h-full flex-col items-center justify-center p-4 text-center bg-gradient-to-b from-[#0c0d16] via-[#171219] to-[#211514] border border-champagne/15">
+                  <span class="text-champagne/80 text-2xl mb-2">✦</span>
+                  <span class="font-serif italic text-sm text-dust/90">Film Frame 02</span>
+                  <span class="text-[11px] text-taupe/70 mt-1.5">Add media/photo2.jpg in GitHub</span>
+                </div>
+              </div>
+              <p class="font-hand text-xl text-[#261f1c] text-center mt-2.5 leading-none">
+                Kaviya the Nun
+              </p>
+              <span class="text-[10px] text-[#6b5d54] text-center mt-1">Tap to flip ↻</span>
+            </div>
+            <div class="polaroid-side polaroid-back">
+              <span class="text-champagne/80 text-lg mb-3">✦</span>
+              <p class="font-hand text-2xl text-champagne leading-snug">
+                "The most iconic nickname in college history. Still undefeated."
+              </p>
+              <span class="mt-4 text-[11px] text-taupe/70">Tap to flip back ↺</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Polaroid 3 -->
+        <div class="polaroid-wrap" role="button" tabindex="0" aria-label="Flip Polaroid: Probably right before a fight">
+          <div class="polaroid-inner">
+            <div class="polaroid-side polaroid-front">
+              <div class="relative w-full flex-1 rounded-md overflow-hidden bg-obsidian-950">
+                <img
+                  src="media/photo3.jpg"
+                  alt="Probably right before a fight"
+                  class="w-full h-full object-cover"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"
+                />
+                <div class="hidden w-full h-full flex-col items-center justify-center p-4 text-center bg-gradient-to-b from-[#0a0c15] via-[#141118] to-[#1d1312] border border-champagne/15">
+                  <span class="text-champagne/80 text-2xl mb-2">✦</span>
+                  <span class="font-serif italic text-sm text-dust/90">Film Frame 03</span>
+                  <span class="text-[11px] text-taupe/70 mt-1.5">Add media/photo3.jpg in GitHub</span>
+                </div>
+              </div>
+              <p class="font-hand text-xl text-[#261f1c] text-center mt-2.5 leading-none">
+                Probably right before a fight
+              </p>
+              <span class="text-[10px] text-[#6b5d54] text-center mt-1">Tap to flip ↻</span>
+            </div>
+            <div class="polaroid-side polaroid-back">
+              <span class="text-champagne/80 text-lg mb-3">✦</span>
+              <p class="font-hand text-2xl text-champagne leading-snug">
+                "Two stubborn people who somehow still care a lot."
+              </p>
+              <span class="mt-4 text-[11px] text-taupe/70">Tap to flip back ↺</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Polaroid 4 -->
+        <div class="polaroid-wrap" role="button" tabindex="0" aria-label="Flip Polaroid: One of my first college memories">
+          <div class="polaroid-inner">
+            <div class="polaroid-side polaroid-front">
+              <div class="relative w-full flex-1 rounded-md overflow-hidden bg-obsidian-950">
+                <img
+                  src="media/photo4.jpg"
+                  alt="One of my first college memories"
+                  class="w-full h-full object-cover"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"
+                />
+                <div class="hidden w-full h-full flex-col items-center justify-center p-4 text-center bg-gradient-to-b from-[#0c0d16] via-[#151218] to-[#201413] border border-champagne/15">
+                  <span class="text-champagne/80 text-2xl mb-2">✦</span>
+                  <span class="font-serif italic text-sm text-dust/90">Film Frame 04</span>
+                  <span class="text-[11px] text-taupe/70 mt-1.5">Add media/photo4.jpg in GitHub</span>
+                </div>
+              </div>
+              <p class="font-hand text-xl text-[#261f1c] text-center mt-2.5 leading-none">
+                One of my first college memories
+              </p>
+              <span class="text-[10px] text-[#6b5d54] text-center mt-1">Tap to flip ↻</span>
+            </div>
+            <div class="polaroid-side polaroid-back">
+              <span class="text-champagne/80 text-lg mb-3">✦</span>
+              <p class="font-hand text-2xl text-champagne leading-snug">
+                "Day one friend. Always glad our paths crossed."
+              </p>
+              <span class="mt-4 text-[11px] text-taupe/70">Tap to flip back ↺</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 Aesthetic Cinema Video Cards -->
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Video 1 -->
+        <div class="smoked-glass rounded-2xl p-4 sm:p-5">
+          <div class="relative aspect-video rounded-xl overflow-hidden bg-obsidian-950 border border-champagne/15">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              class="memory-video w-full h-full object-cover"
+              data-fallback="vid-fallback-1"
+            >
+              <source src="media/video1.mp4" type="video/mp4" />
+            </video>
+            <div
+              id="vid-fallback-1"
+              class="hidden absolute inset-0 flex-col items-center justify-center p-5 text-center bg-gradient-to-b from-[#0a0b14] via-[#131118] to-[#1e1413]"
+            >
+              <div class="w-11 h-11 rounded-full border border-champagne/35 bg-champagne/10 flex items-center justify-center text-champagne mb-3">
+                ▶
+              </div>
+              <p class="font-serif text-lg text-[#fdf3e7]">Exclusive Footage: The 0-Viewer Vlogger</p>
+              <p class="text-xs text-taupe/75 mt-1">Upload <code class="text-champagne/90">media/video1.mp4</code> in GitHub to play here</p>
+            </div>
+          </div>
+          <div class="mt-3.5 flex items-center justify-between px-1">
+            <p class="font-serif text-lg sm:text-xl text-[#fdf3e7]">Exclusive Footage: The 0-Viewer Vlogger</p>
+            <span class="text-[11px] uppercase tracking-widest text-champagne/70">Reel 01</span>
+          </div>
+        </div>
+
+        <!-- Video 2 -->
+        <div class="smoked-glass rounded-2xl p-4 sm:p-5">
+          <div class="relative aspect-video rounded-xl overflow-hidden bg-obsidian-950 border border-champagne/15">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              class="memory-video w-full h-full object-cover"
+              data-fallback="vid-fallback-2"
+            >
+              <source src="media/video2.mp4" type="video/mp4" />
+            </video>
+            <div
+              id="vid-fallback-2"
+              class="hidden absolute inset-0 flex-col items-center justify-center p-5 text-center bg-gradient-to-b from-[#0a0b14] via-[#151218] to-[#211514]"
+            >
+              <div class="w-11 h-11 rounded-full border border-champagne/35 bg-champagne/10 flex items-center justify-center text-champagne mb-3">
+                ▶
+              </div>
+              <p class="font-serif text-lg text-[#fdf3e7]">A Moment Worth Keeping</p>
+              <p class="text-xs text-taupe/75 mt-1">Upload <code class="text-champagne/90">media/video2.mp4</code> in GitHub to play here</p>
+            </div>
+          </div>
+          <div class="mt-3.5 flex items-center justify-between px-1">
+            <p class="font-serif text-lg sm:text-xl text-[#fdf3e7]">A Moment Worth Keeping</p>
+            <span class="text-[11px] uppercase tracking-widest text-champagne/70">Reel 02</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5: MAKE A WISH — INTERACTIVE CANDLE & SKY LANTERN
+         ====================================================================== -->
+    <section id="make-a-wish" class="py-16 sm:py-24 px-4 sm:px-6 max-w-3xl mx-auto">
+      <div class="smoked-glass rounded-3xl p-7 sm:p-11 text-center relative overflow-hidden">
+        <p class="uppercase tracking-[0.28em] text-[11px] text-champagne/75 font-medium mb-2">
+          Before Midnight Fades
+        </p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-medium text-[#fdf3e7]">
+          Make a Wish
+        </h2>
+        <div id="candle-hint" class="mt-4 inline-flex items-center gap-2 hint-pill hint-pulse rounded-full px-4 py-1.5 text-xs sm:text-sm text-champagne/90">
+          <span>✦ Tap the flame to blow it out</span>
+        </div>
+
+        <!-- Minimalist Aesthetic Dark-and-Gold Birthday Cake -->
+        <div class="mt-14 mb-8 flex flex-col items-center justify-center select-none">
+          <!-- Single Elegant Gold Candle -->
+          <button
+            id="candle-trigger"
+            type="button"
+            class="candle-trigger relative flex flex-col items-center justify-end w-14 h-24 pt-9 cursor-pointer focus:outline-none group"
+            aria-label="Tap the flame to blow out your birthday candle"
+          >
+            <span class="single-flame"></span>
+            <span class="w-[2px] h-2.5 bg-taupe/70 rounded-full -mb-0.5 z-10"></span>
+            <span class="w-3.5 h-14 rounded-t-sm bg-gradient-to-b from-[#f7dfb9] via-[#d99b66] to-[#9b5d33] shadow-[0_0_16px_rgba(244,162,97,0.28)] border border-champagne/30"></span>
+          </button>
+
+          <!-- Top Minimalist Dark-Gold Cake Tier -->
+          <div class="relative w-44 sm:w-52 h-14 rounded-t-xl bg-gradient-to-b from-[#1d181c] to-[#120f14] border-t border-x border-champagne/35 shadow-xl z-10">
+            <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-transparent via-champagne/70 to-transparent"></div>
+            <div class="absolute inset-0 flex items-center justify-center gap-5 text-[10px] text-champagne/55">
+              <span>✦</span><span>·</span><span>✦</span>
+            </div>
+          </div>
+
+          <!-- Bottom Minimalist Dark-Gold Cake Tier -->
+          <div class="relative w-60 sm:w-72 h-20 rounded-t-lg rounded-b-md bg-gradient-to-b from-[#171318] to-[#0c0a10] border border-champagne/30 shadow-2xl flex items-center justify-center">
+            <div class="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-amberwarm/65 to-transparent"></div>
+            <span class="font-hand text-2xl sm:text-3xl text-champagne/95 tracking-wide">
+              Happy Birthday Kaviya
+            </span>
+          </div>
+
+          <!-- Gold-Trimmed Plate -->
+          <div class="w-72 sm:w-80 h-2.5 rounded-full bg-gradient-to-r from-transparent via-champagne/55 to-transparent mt-0.5 opacity-80"></div>
+
+          <!-- Status / Relight Link -->
+          <p id="candle-status-msg" class="mt-4 text-xs sm:text-sm text-champagne/90 min-h-[1.25rem]"></p>
+          <button
+            id="relight-candle-btn"
+            type="button"
+            class="hidden mt-2 text-xs text-taupe/75 hover:text-champagne underline underline-offset-4 transition"
+          >
+            Light the candle again
+          </button>
+        </div>
+
+        <!-- Divider -->
+        <div class="w-24 h-[1px] mx-auto my-8 bg-gradient-to-r from-transparent via-champagne/35 to-transparent"></div>
+
+        <!-- Release a Wish Into the Night Sky (Sky Lantern Launcher) -->
+        <div class="max-w-md mx-auto">
+          <h3 class="font-serif text-2xl sm:text-3xl text-[#fdf3e7]">
+            Release a Wish Into the Night Sky
+          </h3>
+          <p class="mt-2 text-xs sm:text-sm text-taupe/85 font-light">
+            Write a quiet wish for your new year and watch it drift into the Milky Way.
+          </p>
+
+          <div class="mt-5 flex flex-col sm:flex-row gap-3">
+            <input
+              id="wish-input"
+              type="text"
+              maxlength="120"
+              placeholder="Type your wish for this year..."
+              class="flex-1 rounded-full bg-[#090a11]/85 border border-champagne/25 px-5 py-3 text-sm text-[#fdf3e7] placeholder-taupe/55 focus:outline-none focus:border-champagne/65 focus:ring-1 focus:ring-champagne/40"
+            />
+            <button
+              id="send-wish-btn"
+              type="button"
+              class="rounded-full bg-gradient-to-r from-[#f7d49e] via-[#f4a261] to-[#d98a4e] text-[#140d0a] font-semibold text-sm px-6 py-3 shadow-[0_0_24px_rgba(244,162,97,0.32)] hover:brightness-105 active:scale-95 transition whitespace-nowrap"
+            >
+              Send to the Sky ✦
+            </button>
+          </div>
+
+          <p id="wish-sent-feedback" class="hidden mt-4 font-serif italic text-base sm:text-lg text-champagne/95">
+            Your lantern is drifting into the Milky Way. May it find its way back to you. ✦
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         QUIET FOOTER CREDIT (NIRANJAN)
+         ====================================================================== -->
+    <footer class="pt-6 pb-24 px-4 text-center">
+      <p class="font-serif italic text-base sm:text-lg text-taupe/85">
+        Made quietly for Kaviya, under a sky full of light — Niranjan
+      </p>
+    </footer>
+  </main>
+
+  <!-- ========================================================================
+       SECTION 6: FLOATING "LITTLE LIGHT" COMFORT BUTTON (BOTTOM-RIGHT)
+       ======================================================================== -->
+  <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3 max-w-[calc(100vw-2.5rem)]">
+    <!-- Comfort Toast Message -->
+    <div
+      id="comfort-toast"
+      class="comfort-toast smoked-glass rounded-2xl px-4 py-3 max-w-xs sm:max-w-sm border-champagne/35 shadow-[0_12px_36px_rgba(0,0,0,0.75)]"
+      role="status"
+      aria-live="polite"
+    >
+      <p id="comfort-toast-text" class="text-xs sm:text-sm text-[#fdf3e7] leading-relaxed"></p>
+      <p class="mt-1 text-[10px] uppercase tracking-widest text-champagne/70">— Niranjan</p>
+    </div>
+
+    <!-- Glowing Star Trigger Button -->
+    <button
+      id="little-light-btn"
+      type="button"
+      class="smoked-glass smoked-glass-interactive rounded-full pl-4 pr-4 py-2.5 flex items-center gap-2.5 border-champagne/35 shadow-[0_0_24px_rgba(244,162,97,0.22)] active:scale-95 transition"
+      aria-label="Need a little light? Tap for a comforting message"
+    >
+      <span class="text-champagne text-base leading-none drop-shadow-[0_0_8px_#ffd699]">✦</span>
+      <span class="text-xs sm:text-sm font-medium text-[#fdf3e7]">Need a little light?</span>
+    </button>
+  </div>
+
+  <!-- ========================================================================
+       SHARED SMOKED-GLASS MODAL (FOR STARS & "OPEN WHEN..." CARDS)
+       ======================================================================== -->
+  <div
+    id="note-modal"
+    class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#05060b]/80 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-heading"
+  >
+    <div class="modal-card smoked-glass w-full max-w-md rounded-3xl p-6 sm:p-8 relative border-champagne/35 shadow-[0_24px_65px_rgba(0,0,0,0.85),0_0_40px_rgba(244,162,97,0.12)]">
+      <button
+        id="modal-close"
+        type="button"
+        aria-label="Close modal"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-champagne/20 text-dust flex items-center justify-center transition"
+      >
+        ✕
+      </button>
+
+      <div id="modal-tag" class="inline-flex items-center gap-1.5 rounded-full bg-champagne/10 border border-champagne/25 px-3 py-1 text-[11px] uppercase tracking-widest text-champagne mb-4">
+        ✦ Starlight Note
+      </div>
+
+      <h3 id="modal-heading" class="font-serif text-2xl sm:text-[1.7rem] font-medium text-[#fff6eb] leading-snug">
+        <!-- Populated by JS -->
+      </h3>
+
+      <p id="modal-text" class="mt-4 text-sm sm:text-[15px] text-dust/90 leading-relaxed font-light">
+        <!-- Populated by JS -->
+      </p>
+
+      <div class="mt-7 flex justify-end">
+        <button
+          id="modal-dismiss"
+          type="button"
+          class="rounded-full bg-champagne/15 hover:bg-champagne/25 border border-champagne/35 text-champagne text-xs sm:text-sm font-medium px-5 py-2 transition"
+        >
+          Keep this close ✦
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT ENGINE: MILKY WAY CANVAS, SHOOTING STARS, CONSTELLATION,
+       OPEN-WHEN CARDS, WAX ENVELOPE, POLAROIDS, CAKE, LANTERNS & COMFORT TOAST
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. OPTIONAL SOFT MUSIC-BOX CHIMES (WEB AUDIO API)
+         ---------------------------------------------------------------------- */
+      let chimesOn = false;
+      let audioCtx = null;
+
+      const soundToggle = document.getElementById('sound-toggle');
+      const soundIcon = document.getElementById('sound-icon');
+      const soundText = document.getElementById('sound-text');
+
+      function ensureAudio() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+        } catch (e) {
+          // Audio blocked or unsupported
+        }
+      }
+
+      function playTone(freq = 587.33, dur = 0.75, delay = 0, vol = 0.065) {
+        if (!chimesOn) return;
+        try {
+          ensureAudio();
+          if (!audioCtx) return;
+          const t = audioCtx.currentTime + delay;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.exponentialRampToValueAtTime(vol, t + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t);
+          osc.stop(t + dur + 0.04);
+        } catch (e) {
+          // Ignore audio errors
+        }
+      }
+
+      function playArpeggio(freqs, gap = 0.085) {
+        freqs.forEach((f, idx) => playTone(f, 0.9, idx * gap, 0.055));
+      }
+
+      soundToggle.addEventListener('click', () => {
+        chimesOn = !chimesOn;
+        soundToggle.setAttribute('aria-pressed', String(chimesOn));
+        soundIcon.textContent = chimesOn ? '🎵' : '🔇';
+        soundText.textContent = chimesOn ? 'Chimes: On' : 'Chimes: Off';
+        if (chimesOn) {
+          ensureAudio();
+          playArpeggio([440, 554.37, 659.25], 0.07);
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         2. REALISTIC MILKY WAY & AMBER SHOOTING STAR CANVAS
+         ---------------------------------------------------------------------- */
+      const skyCanvas = document.getElementById('sky-canvas');
+      const skyCtx = skyCanvas.getContext('2d');
+      const fxCanvas = document.getElementById('fx-canvas');
+      const fxCtx = fxCanvas.getContext('2d');
+
+      // Offscreen buffer for the rich static Milky Way dust clouds (high performance)
+      const milkyWayBuffer = document.createElement('canvas');
+      const mwCtx = milkyWayBuffer.getContext('2d');
+
+      let vw = window.innerWidth;
+      let vh = window.innerHeight;
+      let stars = [];
+      let shootingStars = [];
+      let fxParticles = [];
+
+      function buildMilkyWayLayer() {
+        milkyWayBuffer.width = vw;
+        milkyWayBuffer.height = vh;
+        mwCtx.clearRect(0, 0, vw, vh);
+
+        // Diagonal Milky Way axis running from upper-left to lower-center (matching reference photo)
+        mwCtx.save();
+        mwCtx.translate(vw * 0.44, vh * 0.44);
+        mwCtx.rotate(-0.46); // Diagonal tilt
+
+        // 1. Soft wide warm taupe/bronze stardust glow
+        const mainBands = [
+          { x: 0, y: 0, rx: vw * 0.16, ry: vh * 0.78, color: 'rgba(200, 181, 166, 0.12)' },
+          { x: -18, y: -40, rx: vw * 0.11, ry: vh * 0.65, color: 'rgba(140, 118, 105, 0.15)' },
+          { x: 14, y: 50, rx: vw * 0.09, ry: vh * 0.56, color: 'rgba(230, 213, 195, 0.11)' },
+          { x: -6, y: 10, rx: vw * 0.055, ry: vh * 0.48, color: 'rgba(255, 214, 153, 0.08)' },
+        ];
+
+        mainBands.forEach((b) => {
+          mwCtx.save();
+          mwCtx.scale(1, b.ry / Math.max(b.rx, 1));
+          const grad = mwCtx.createRadialGradient(b.x, b.y * (b.rx / b.ry), 0, b.x, b.y * (b.rx / b.ry), b.rx);
+          grad.addColorStop(0, b.color);
+          grad.addColorStop(0.55, b.color.replace(/[\d.]+\)$/, '0.04)'));
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+          mwCtx.fillStyle = grad;
+          mwCtx.beginPath();
+          mwCtx.arc(b.x, b.y * (b.rx / b.ry), b.rx, 0, Math.PI * 2);
+          mwCtx.fill();
+          mwCtx.restore();
+        });
+
+        // 2. Organic mottled dust cloud patches along the galactic core
+        for (let i = 0; i < 42; i++) {
+          const py = (Math.random() - 0.5) * vh * 1.25;
+          const spread = vw * 0.12;
+          const px = (Math.random() - 0.5) * spread * 1.4;
+          const radius = Math.random() * (vw * 0.065) + 22;
+          const isWarm = Math.random() > 0.35;
+          const col = isWarm
+            ? `rgba(${190 + Math.floor(Math.random() * 45)}, ${158 + Math.floor(Math.random() * 35)}, ${134 + Math.floor(Math.random() * 30)}, ${0.03 + Math.random() * 0.045})`
+            : `rgba(148, 134, 140, ${0.025 + Math.random() * 0.035})`;
+
+          const g = mwCtx.createRadialGradient(px, py, 0, px, py, radius);
+          g.addColorStop(0, col);
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          mwCtx.fillStyle = g;
+          mwCtx.beginPath();
+          mwCtx.arc(px, py, radius, 0, Math.PI * 2);
+          mwCtx.fill();
+        }
+
+        // 3. Subtle dark cosmic dust rifts inside the Milky Way for photographic depth
+        for (let i = 0; i < 16; i++) {
+          const py = (Math.random() - 0.5) * vh * 1.1;
+          const px = (Math.random() - 0.5) * (vw * 0.06);
+          const radius = Math.random() * (vw * 0.045) + 18;
+          const g = mwCtx.createRadialGradient(px, py, 0, px, py, radius);
+          g.addColorStop(0, 'rgba(5, 6, 11, 0.36)');
+          g.addColorStop(1, 'rgba(5, 6, 11, 0)');
+          mwCtx.fillStyle = g;
+          mwCtx.beginPath();
+          mwCtx.arc(px, py, radius, 0, Math.PI * 2);
+          mwCtx.fill();
+        }
+
+        // 4. Dense micro-star clusters baked along the Milky Way spine
+        const microCount = Math.min(750, Math.floor((vw * vh) / 1400));
+        for (let i = 0; i < microCount; i++) {
+          const u1 = Math.random() + Math.random() - 1; // Gaussian-like concentration near center
+          const px = u1 * (vw * 0.14);
+          const py = (Math.random() - 0.5) * vh * 1.35;
+          const r = Math.random() * 0.9 + 0.25;
+          const alpha = Math.random() * 0.65 + 0.15;
+          const palette = ['255, 244, 230', '230, 213, 195', '255, 214, 153', '214, 224, 240'];
+          const tint = palette[Math.floor(Math.random() * palette.length)];
+          mwCtx.fillStyle = `rgba(${tint}, ${alpha})`;
+          mwCtx.beginPath();
+          mwCtx.arc(px, py, r, 0, Math.PI * 2);
+          mwCtx.fill();
+        }
+
+        mwCtx.restore();
+      }
+
+      function generateStarfield() {
+        const count = Math.min(260, Math.floor((vw * vh) / 4200));
+        stars = Array.from({ length: count }, () => {
+          const palette = [
+            '255, 250, 244', // crisp warm white
+            '255, 224, 182', // pale champagne
+            '244, 186, 134', // soft amber
+            '224, 232, 248', // cool distant starlight
+          ];
+          return {
+            x: Math.random() * vw,
+            y: Math.random() * vh * 0.92,
+            r: Math.random() * 1.35 + 0.35,
+            baseAlpha: Math.random() * 0.65 + 0.25,
+            phase: Math.random() * Math.PI * 2,
+            speed: Math.random() * 0.018 + 0.006,
+            tint: palette[Math.floor(Math.random() * palette.length)],
+          };
+        });
+      }
+
+      function resizeAll() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        vw = window.innerWidth;
+        vh = window.innerHeight;
+
+        [skyCanvas, fxCanvas].forEach((c) => {
+          c.width = vw * dpr;
+          c.height = vh * dpr;
+          c.style.width = vw + 'px';
+          c.style.height = vh + 'px';
+          const ctx = c.getContext('2d');
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        });
+
+        buildMilkyWayLayer();
+        generateStarfield();
+      }
+
+      // Spawn a sleek warm-amber diagonal shooting star (streaking upper-right -> lower-left like the photo)
+      function spawnShootingStar(originX, originY) {
+        const startX = originX !== undefined ? originX : vw * (0.45 + Math.random() * 0.5);
+        const startY = originY !== undefined ? originY : vh * (0.06 + Math.random() * 0.32);
+        const speed = 10 + Math.random() * 5.5;
+        const angle = (138 + (Math.random() - 0.5) * 16) * (Math.PI / 180); // Diagonal down-left
+
+        shootingStars.push({
+          x: startX,
+          y: startY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          tailLen: 95 + Math.random() * 75,
+          life: 1,
+          decay: 0.015 + Math.random() * 0.008,
+        });
+      }
+
+      // Spawn warm amber/champagne starlight burst on the FX canvas
+      function spawnStarlightBurst(x, y, count = 24) {
+        const colors = ['#fff5e4', '#ffd699', '#f4a261', '#d98a4e', '#e6d5c3'];
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 4.2 + 1.1;
+          fxParticles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.7,
+            size: Math.random() * 2.6 + 1.1,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            life: 1,
+            decay: Math.random() * 0.018 + 0.014,
+            gravity: 0.035,
+          });
+        }
+      }
+
+      function triggerMeteorShower(count = 7) {
+        for (let i = 0; i < count; i++) {
+          setTimeout(() => spawnShootingStar(), i * 240);
+        }
+        spawnStarlightBurst(vw * 0.35, vh * 0.36, 30);
+        spawnStarlightBurst(vw * 0.65, vh * 0.36, 30);
+        playArpeggio([440, 554.37, 659.25, 880], 0.09);
+      }
+
+      function renderLoop() {
+        skyCtx.clearRect(0, 0, vw, vh);
+
+        // 1. Draw Milky Way cached layer
+        skyCtx.drawImage(milkyWayBuffer, 0, 0, vw, vh);
+
+        // 2. Draw twinkling pinpoint stars
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.phase += s.speed;
+          const a = Math.max(0.08, Math.min(1, s.baseAlpha + Math.sin(s.phase) * 0.28));
+          skyCtx.beginPath();
+          skyCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          skyCtx.fillStyle = `rgba(${s.tint}, ${a})`;
+          skyCtx.fill();
+        }
+
+        // 3. Draw warm-amber tapered shooting stars
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const m = shootingStars[i];
+          m.x += m.vx;
+          m.y += m.vy;
+          m.life -= m.decay;
+
+          if (m.life <= 0) {
+            shootingStars.splice(i, 1);
+            continue;
+          }
+
+          const mag = Math.hypot(m.vx, m.vy) || 1;
+          const tx = m.x - (m.vx / mag) * m.tailLen;
+          const ty = m.y - (m.vy / mag) * m.tailLen;
+
+          const grad = skyCtx.createLinearGradient(m.x, m.y, tx, ty);
+          grad.addColorStop(0, `rgba(255, 248, 232, ${m.life})`);
+          grad.addColorStop(0.18, `rgba(255, 214, 153, ${m.life * 0.85})`);
+          grad.addColorStop(0.5, `rgba(244, 162, 97, ${m.life * 0.35})`);
+          grad.addColorStop(1, 'rgba(181, 101, 61, 0)');
+
+          skyCtx.beginPath();
+          skyCtx.strokeStyle = grad;
+          skyCtx.lineWidth = 2.1;
+          skyCtx.lineCap = 'round';
+          skyCtx.moveTo(m.x, m.y);
+          skyCtx.lineTo(tx, ty);
+          skyCtx.stroke();
+
+          // Bright pinpoint meteor head
+          skyCtx.beginPath();
+          skyCtx.arc(m.x, m.y, 1.9, 0, Math.PI * 2);
+          skyCtx.fillStyle = `rgba(255, 250, 238, ${m.life})`;
+          skyCtx.fill();
+        }
+
+        // 4. Draw foreground starlight particles
+        fxCtx.clearRect(0, 0, vw, vh);
+        for (let i = fxParticles.length - 1; i >= 0; i--) {
+          const p = fxParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.life -= p.decay;
+
+          if (p.life <= 0) {
+            fxParticles.splice(i, 1);
+            continue;
+          }
+
+          fxCtx.save();
+          fxCtx.globalAlpha = Math.max(0, p.life);
+          fxCtx.fillStyle = p.color;
+          fxCtx.beginPath();
+          fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          fxCtx.fill();
+          fxCtx.restore();
+        }
+
+        requestAnimationFrame(renderLoop);
+      }
+
+      window.addEventListener('resize', resizeAll);
+      resizeAll();
+      renderLoop();
+
+      // Automatic warm-amber shooting star every ~5.5 seconds
+      setInterval(() => {
+        if (document.visibilityState === 'visible') {
+          spawnShootingStar();
+        }
+      }, 5500);
+
+      // Fire one welcoming shooting star shortly after load
+      setTimeout(() => spawnShootingStar(vw * 0.78, vh * 0.16), 900);
+
+      // Tap/click anywhere on empty sky to spawn a golden shooting star from that area
+      document.addEventListener('click', (e) => {
+        if (
+          e.target.closest('button, a, input, video, [role="button"], .modal-card, .letter-parchment')
+        ) {
+          return;
+        }
+        spawnShootingStar(e.clientX, e.clientY);
+        spawnStarlightBurst(e.clientX, e.clientY, 10);
+        playTone(783.99, 0.45, 0, 0.045);
+      });
+
+      /* ----------------------------------------------------------------------
+         3. SHARED SMOKED-GLASS MODAL CONTROLLER
+         ---------------------------------------------------------------------- */
+      const noteModal = document.getElementById('note-modal');
+      const modalTag = document.getElementById('modal-tag');
+      const modalHeading = document.getElementById('modal-heading');
+      const modalText = document.getElementById('modal-text');
+      const modalClose = document.getElementById('modal-close');
+      const modalDismiss = document.getElementById('modal-dismiss');
+
+      function openModal(tag, heading, text) {
+        modalTag.textContent = tag;
+        modalHeading.textContent = heading;
+        modalText.textContent = text;
+        noteModal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        noteModal.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      modalClose.addEventListener('click', closeModal);
+      modalDismiss.addEventListener('click', closeModal);
+      noteModal.addEventListener('click', (e) => {
+        if (e.target === noteModal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && noteModal.classList.contains('is-open')) {
+          closeModal();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         4. SECTION 1: 10 INTERACTIVE CONSTELLATION STARS
+         ---------------------------------------------------------------------- */
+      const constellationStars = [
+        {
+          x: 15, y: 20,
+          heading: 'Happy birthday to the first girl I wanted to be friends with.',
+          text: 'From the very start of college, you were the one person I genuinely hoped would end up in my corner.',
+        },
+        {
+          x: 34, y: 14,
+          heading: 'Happy birthday to the worst ice cream eater.',
+          text: 'Still genuinely baffled by how it melted faster than humanly possible every single time.',
+        },
+        {
+          x: 56, y: 21,
+          heading: 'Happy birthday to the vlogger who has 0 viewers.',
+          text: 'Okay, 1 loyal viewer. Never lose that main-character energy.',
+        },
+        {
+          x: 81, y: 17,
+          heading: 'Happy birthday to a woman who thinks sacrificing her happiness is friendship.',
+          text: 'A gentle birthday reminder from Niranjan: real friendship never asks you to empty yourself out.',
+        },
+        {
+          x: 23, y: 49,
+          heading: 'Happy birthday to the woman who took care of me like my mother did.',
+          text: 'Even when we don’t talk much, I have never forgotten how fiercely and warmly you looked out for me.',
+        },
+        {
+          x: 47, y: 45,
+          heading: 'Happy birthday to Kaviya the Nun — still the most iconic nickname to ever exist.',
+          text: 'Hall of fame nickname. Permanent status. No appeals.',
+        },
+        {
+          x: 74, y: 48,
+          heading: 'Happy birthday to the girl whose ice cream I’d still hold without complaining (okay, maybe a little complaining).',
+          text: 'Consider this your lifetime voucher for one designated ice cream holder.',
+        },
+        {
+          x: 18, y: 78,
+          heading: 'Happy birthday to the only person I can fight with endlessly and still genuinely root for.',
+          text: 'Silence and arguments don’t change the fact that I always want good things for you.',
+        },
+        {
+          x: 51, y: 79,
+          heading: 'Happy birthday to the strongest woman I’ve seen — even on the days you completely forget it.',
+          text: 'You’ve carried so much quietly. You are far stronger than the rough patch you’re in right now.',
+        },
+        {
+          x: 83, y: 75,
+          heading: 'Happy birthday, Kaviya. I really hope this year feels lighter and brings your smile all the way back.',
+          text: 'May this year be soft, peaceful, and completely yours.',
+        },
+      ];
+
+      const arena = document.getElementById('constellation-arena');
+      const constellationSvg = document.getElementById('constellation-svg');
+      const litCountEl = document.getElementById('stars-lit-count');
+      const completeBanner = document.getElementById('constellation-complete');
+
+      const litOrder = [];
+      const litSet = new Set();
+      let showerTriggered = false;
+      const starScale = [440, 493.88, 554.37, 659.25, 739.99, 880, 739.99, 659.25, 554.37, 880];
+
+      function connectConstellationLine(fromIdx, toIdx) {
+        const a = constellationStars[fromIdx];
+        const b = constellationStars[toIdx];
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', String(a.x));
+        line.setAttribute('y1', String(a.y));
+        line.setAttribute('x2', String(b.x));
+        line.setAttribute('y2', String(b.y));
+        line.setAttribute('class', 'constellation-path');
+        constellationSvg.appendChild(line);
+      }
+
+      constellationStars.forEach((star, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'constellation-star';
+        btn.style.left = star.x + '%';
+        btn.style.top = star.y + '%';
+        btn.style.setProperty('--dur', (3.2 + (idx % 4) * 0.55) + 's');
+        btn.style.setProperty('--delay', (idx * 0.25) + 's');
+        btn.setAttribute('aria-label', `Tap star ${idx + 1} of 10`);
+
+        btn.innerHTML = `
+          <svg viewBox="0 0 24 24" fill="#ffd699" aria-hidden="true">
+            <path d="M12 1.5l2.2 7.3L21.5 11l-7.3 2.2L12 20.5l-2.2-7.3L2.5 11l7.3-2.2L12 1.5z"/>
+          </svg>
+        `;
+
+        btn.addEventListener('click', () => {
+          const rect = btn.getBoundingClientRect();
+          spawnStarlightBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
+          playTone(starScale[idx % starScale.length], 0.85, 0, 0.07);
+
+          if (!litSet.has(idx)) {
+            litSet.add(idx);
+            btn.classList.add('is-lit');
+
+            if (litOrder.length > 0) {
+              connectConstellationLine(litOrder[litOrder.length - 1], idx);
+            }
+            litOrder.push(idx);
+            litCountEl.textContent = String(litSet.size);
+          }
+
+          openModal(`✦ Star ${idx + 1} of 10`, star.heading, star.text);
+
+          if (litSet.size === constellationStars.length && !showerTriggered) {
+            showerTriggered = true;
+            completeBanner.classList.remove('hidden');
+            setTimeout(() => triggerMeteorShower(8), 380);
+          }
+        });
+
+        arena.appendChild(btn);
+      });
+
+      /* ----------------------------------------------------------------------
+         5. SECTION 2: "OPEN WHEN..." INTERACTIVE CARDS (6 CARDS)
+         ---------------------------------------------------------------------- */
+      const openWhenItems = [
+        {
+          title: 'Open when you feel like you’ve lost your way',
+          body: 'Hey. You are genuinely the strongest woman I have ever seen. You just hit a rough patch and lost your way for a little bit—that doesn’t erase who you are. Take your time, catch your breath, and trust that you are going to find your way right back to the unstoppable badass you were.',
+        },
+        {
+          title: 'Open when you’re sacrificing your peace for others',
+          body: 'Stop and read this twice: real friendship never asks you to shrink, exhaust yourself, or give up your own happiness. You give so much of yourself to everyone around you. You deserve to choose yourself, protect your peace, and say no without feeling guilty.',
+        },
+        {
+          title: 'Open when you need a reason to smile',
+          body: 'Friendly reminder that you are still the proud owner of a 0-viewer vlogging career, the single worst ice cream eater in recorded history (requiring a dedicated ice cream holder), and forever crowned “Kaviya the Nun.” If that didn’t get at least half a smile, read it again.',
+        },
+        {
+          title: 'Open when things feel too heavy',
+          body: 'You don’t have to pretend you’re okay today. You don’t owe anyone an explanation, a text back, or a fake smile. Just breathe, drop the weight off your shoulders for tonight, and take things one quiet hour at a time.',
+        },
+        {
+          title: 'Open when you forget how rare your heart is',
+          body: 'You took care of me like my own mother did. That kind of warmth, loyalty, and genuine care is impossibly rare—people like you do not come around twice. Never let a hard season convince you that your heart isn’t something extraordinary.',
+        },
+        {
+          title: 'Open when you’re ready for a fresh start',
+          body: 'Here’s my quiet wish for your new year of life: gentler mornings, calm nights, people who protect your happiness the way you protect theirs, and getting every single piece of your spark back.',
+        },
+      ];
+
+      const openWhenGrid = document.getElementById('open-when-grid');
+
+      openWhenItems.forEach((item, idx) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className =
+          'smoked-glass smoked-glass-interactive group text-left rounded-2xl p-6 flex flex-col justify-between min-h-[160px] active:scale-[0.985]';
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between w-full">
+            <span class="text-xs uppercase tracking-[0.22em] text-champagne/75 font-medium">
+              0${idx + 1}
+            </span>
+            <span class="card-state text-[11px] text-taupe/70 group-hover:text-champagne transition">
+              Tap to open →
+            </span>
+          </div>
+          <h3 class="mt-5 font-serif text-xl sm:text-2xl font-medium text-[#fdf3e7] group-hover:text-champagne transition leading-snug">
+            ${item.title}
+          </h3>
+        `;
+
+        card.addEventListener('click', () => {
+          playArpeggio([440, 554.37], 0.06);
+          const stateEl = card.querySelector('.card-state');
+          if (stateEl) {
+            stateEl.textContent = 'Opened ✦';
+            stateEl.classList.add('text-champagne');
+          }
+          openModal('✦ Open When...', item.title, item.body);
+        });
+
+        openWhenGrid.appendChild(card);
+      });
+
+      /* ----------------------------------------------------------------------
+         6. SECTION 3: WAX-SEALED BIRTHDAY LETTER (FROM NIRANJAN)
+         ---------------------------------------------------------------------- */
+      const envelopeTrigger = document.getElementById('envelope-trigger');
+      const letterPanel = document.getElementById('letter-panel');
+      const foldLetterBtn = document.getElementById('fold-letter-btn');
+      const envelopeHint = document.getElementById('envelope-hint');
+
+      function unsealLetter() {
+        if (envelopeTrigger.classList.contains('is-opened')) return;
+        envelopeTrigger.classList.add('is-opened');
+        envelopeTrigger.setAttribute('aria-expanded', 'true');
+
+        const rect = envelopeTrigger.getBoundingClientRect();
+        spawnStarlightBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 26);
+        playArpeggio([392, 493.88, 587.33, 783.99], 0.08);
+
+        setTimeout(() => {
+          letterPanel.classList.remove('hidden');
+          envelopeHint.innerHTML = '<span>✦ Unsealed — take your time reading</span>';
+          letterPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 440);
+      }
+
+      envelopeTrigger.addEventListener('click', unsealLetter);
+      envelopeTrigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          unsealLetter();
+        }
+      });
+
+      foldLetterBtn.addEventListener('click', () => {
+        letterPanel.classList.add('hidden');
+        envelopeTrigger.classList.remove('is-opened');
+        envelopeTrigger.setAttribute('aria-expanded', 'false');
+        envelopeHint.innerHTML = '<span>✦ Tap the wax seal to open your letter</span>';
+        playTone(392, 0.45, 0, 0.05);
+      });
+
+      /* ----------------------------------------------------------------------
+         7. SECTION 4: 3D-FLIP POLAROIDS & VIDEO FALLBACKS
+         ---------------------------------------------------------------------- */
+      document.querySelectorAll('.polaroid-wrap').forEach((wrap) => {
+        const flip = () => {
+          wrap.classList.toggle('is-flipped');
+          playTone(wrap.classList.contains('is-flipped') ? 659.25 : 493.88, 0.45, 0, 0.05);
+        };
+        wrap.addEventListener('click', flip);
+        wrap.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            flip();
+          }
+        });
+      });
+
+      document.querySelectorAll('.memory-video').forEach((vid) => {
+        const fbId = vid.getAttribute('data-fallback');
+        const fb = document.getElementById(fbId);
+        const src = vid.querySelector('source');
+
+        const revealFallback = () => {
+          if (fb) {
+            fb.classList.remove('hidden');
+            fb.classList.add('flex');
+          }
+        };
+
+        vid.addEventListener('error', revealFallback);
+        if (src) src.addEventListener('error', revealFallback);
+      });
+
+      /* ----------------------------------------------------------------------
+         8. SECTION 5: INTERACTIVE CANDLE & SKY LANTERN
+         ---------------------------------------------------------------------- */
+      const candleTrigger = document.getElementById('candle-trigger');
+      const candleHint = document.getElementById('candle-hint');
+      const candleStatusMsg = document.getElementById('candle-status-msg');
+      const relightBtn = document.getElementById('relight-candle-btn');
+
+      candleTrigger.addEventListener('click', () => {
+        if (candleTrigger.classList.contains('is-out')) return;
+        candleTrigger.classList.add('is-out');
+
+        // Gentle smoke wisps
+        for (let i = 0; i < 3; i++) {
+          setTimeout(() => {
+            const wisp = document.createElement('span');
+            wisp.className = 'smoke-wisp';
+            candleTrigger.appendChild(wisp);
+            setTimeout(() => wisp.remove(), 1650);
+          }, i * 190);
+        }
+
+        // Warm gold/amber starlight burst + shooting star across the sky
+        const rect = candleTrigger.getBoundingClientRect();
+        spawnStarlightBurst(rect.left + rect.width / 2, rect.top + 12, 34);
+        spawnShootingStar();
+        setTimeout(() => spawnShootingStar(), 320);
+        playArpeggio([523.25, 659.25, 783.99, 1046.5], 0.085);
+
+        candleHint.innerHTML = '<span>✦ Wish made — now send a lantern into the sky below</span>';
+        candleStatusMsg.textContent = 'May everything you quietly wished for find its way to you. ✦';
+        relightBtn.classList.remove('hidden');
+      });
+
+      relightBtn.addEventListener('click', () => {
+        candleTrigger.classList.remove('is-out');
+        candleHint.innerHTML = '<span>✦ Tap the flame to blow it out</span>';
+        candleStatusMsg.textContent = '';
+        relightBtn.classList.add('hidden');
+        playTone(587.33, 0.5, 0, 0.05);
+      });
+
+      // Sky Lantern Launcher
+      const wishInput = document.getElementById('wish-input');
+      const sendWishBtn = document.getElementById('send-wish-btn');
+      const wishFeedback = document.getElementById('wish-sent-feedback');
+
+      function releaseSkyLantern(text) {
+        const cleanText = text.trim() || 'Peace, strength, and a brighter year ahead';
+        const escaped = cleanText.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+        const lantern = document.createElement('div');
+        lantern.className = 'sky-lantern flex flex-col items-center';
+        lantern.style.left = (42 + Math.random() * 16) + '%';
+
+        lantern.innerHTML = `
+          <div class="w-16 h-20 rounded-t-3xl rounded-b-xl bg-gradient-to-b from-[#ffe4b8] via-[#f4a261] to-[#b5653d] shadow-[0_0_38px_rgba(244,162,97,0.85)] border border-champagne/60 flex items-center justify-center relative">
+            <div class="w-6 h-7 rounded-full bg-[#fff8eb]/90 blur-[2px] mt-4"></div>
+            <div class="absolute -bottom-1.5 w-8 h-1 rounded-full bg-[#4a2310]/80"></div>
+          </div>
+          <div class="mt-2 px-3 py-1 rounded-full bg-[#090a11]/85 border border-champagne/35 text-[11px] text-champagne max-w-[210px] truncate shadow-xl">
+            ✦ ${escaped}
+          </div>
+        `;
+
+        document.body.appendChild(lantern);
+        setTimeout(() => lantern.remove(), 9200);
+      }
+
+      sendWishBtn.addEventListener('click', () => {
+        releaseSkyLantern(wishInput.value);
+        spawnShootingStar();
+        playArpeggio([440, 554.37, 659.25, 880], 0.1);
+        wishFeedback.classList.remove('hidden');
+        wishInput.value = '';
+      });
+
+      wishInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          sendWishBtn.click();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         9. SECTION 6: FLOATING "LITTLE LIGHT" COMFORT BUTTON
+         ---------------------------------------------------------------------- */
+      const comfortMessages = [
+        'Reminder: you are the strongest woman I have ever seen.',
+        'Go get some ice cream today — try not to make a mess of it.',
+        'You don’t have to sacrifice your own happiness to be a good friend.',
+        'Your 0-viewer vlogs are still cinema. Don’t let anyone tell you otherwise.',
+        'You’re going to find your way back to the badass you were. I’m sure of it.',
+        'Kaviya the Nun remains undefeated.',
+        'Take a deep breath. You don’t have to carry everything at once.',
+        'Even from a distance, I’m always quietly rooting for your smile.',
+      ];
+
+      let comfortIdx = 0;
+      let toastTimer = null;
+
+      const lightBtn = document.getElementById('little-light-btn');
+      const comfortToast = document.getElementById('comfort-toast');
+      const comfortToastText = document.getElementById('comfort-toast-text');
+
+      lightBtn.addEventListener('click', () => {
+        comfortToastText.textContent = comfortMessages[comfortIdx];
+        comfortIdx = (comfortIdx + 1) % comfortMessages.length;
+
+        comfortToast.classList.add('is-visible');
+        spawnShootingStar();
+        playTone(659.25 + (comfortIdx % 4) * 65, 0.55, 0, 0.055);
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          comfortToast.classList.remove('is-visible');
+        }, 5200);
+      });
+    })();
+  </script>
+</body>
+</html>
